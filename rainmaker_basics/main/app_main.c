@@ -1,6 +1,6 @@
 /******************************************************************************
 * Rainmaker basics
-* This example shows a basic code to start a new ESP Rainmaker projetc
+* This example shows a basic code to start a new ESP Rainmaker project
 * This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
 * The course is available on https://cursos.embarcados.com.br
 *
@@ -41,7 +41,10 @@
 static const char *TAG = "app_main"; // Define a logging tag to identify log messages related to this application's main functionality
 
 
-/* Callback to handle commands received from the RainMaker cloud */
+/* Callback to handle commands received from the RainMaker cloud.
+ * Remove __attribute__((unused)) when you add it to a device in app_main().
+ */
+__attribute__((unused))
 static esp_err_t write_cb(const esp_rmaker_device_t *device, const esp_rmaker_param_t *param,
             const esp_rmaker_param_val_t val, void *priv_data, esp_rmaker_write_ctx_t *ctx)
 {
@@ -54,7 +57,10 @@ static esp_err_t write_cb(const esp_rmaker_device_t *device, const esp_rmaker_pa
     return ESP_OK;
 }
 
-/* Event handler for catching RainMaker events */
+/* Event handler for catching RainMaker events.
+ * Remove __attribute__((unused)) when you register it in app_main().
+ */
+__attribute__((unused))
 static void event_handler(void* arg, esp_event_base_t event_base,
                           int32_t event_id, void* event_data)
 {

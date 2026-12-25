@@ -91,3 +91,5 @@ docs/docusaurus/website/node_modules
 .cproject
 .project
 tool_set_config.json
+# VS Code
+.vscode/

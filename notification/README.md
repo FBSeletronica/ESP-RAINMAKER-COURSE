@@ -1,24 +1,38 @@
-# Switch Example
+## Notification
 
-## Build and Flash firmware
+**Board:** Franzininho WiFi LAB01 (ESP32-S2)  
+**ESP-IDF:** builds with 6.1 and 5.5
 
-Follow the ESP RainMaker Documentation [Get Started](https://rainmaker.espressif.com/docs/get-started.html) section to build and flash this firmware. Just note the path of this example.
+### How to use
 
-## What to expect in this example?
+1. Use the button on GPIO2 of the LAB01 as the sensor, or connect a sensor with an active-low output to this pin. To use another pin, run `idf.py menuconfig` and select *Example Configuration*.
+2. Run `idf.py build flash monitor`. The first build needs internet access to download the RainMaker components.
+3. Add the board to the ESP RainMaker app with the QR code shown in the monitor.
+4. Allow the app to send notifications on your phone.
+5. Keep the button pressed for 5 seconds. The phone receives an alert. Release the button to receive the second one.
 
-- This example uses the BOOT button and RGB LED on the ESP32-S2-Saola-1/ESP32-C3-DevKitC board to demonstrate a switch.
-- The LED state (green color) indicates the state of the switch.
-- Pressing the BOOT button will toggle the state of the switch and hence the LED. This will also reflect on the phone app.
-- Toggling the button on the phone app should toggle the LED on your board, and also print messages like these on the ESP32-S2 monitor:
+To add the board to the phone app, see [Adding the Board to the App](../README.md#adding-the-board-to-the-app). Using another board? See [Using Another Board](../README.md#using-another-board).
 
-```
-I (16073) app_main: Received value = true for Switch - power
-```
+When switching ESP-IDF versions, delete the `build` folder and the `sdkconfig` and `dependencies.lock` files before building. The board settings are restored from `sdkconfig.defaults`.
 
-### LED not working?
+### Reset
 
-The ESP32-S2-Saola-1 board has the RGB LED connected to GPIO 18. However, a few earlier boards may have it on GPIO 17. Please use `CONFIG_WS2812_LED_GPIO` to set the appropriate value.
+Press and hold the BOOT button, then release it:
 
-### Reset to Factory
+- After 3 seconds: erases the Wi-Fi credentials.
+- After 10 seconds: restores the factory settings.
 
-Press and hold the BOOT button for more than 3 seconds to reset the board to factory defaults. You will have to provision the board again to use it.
+### About
+
+This example shows how to send push notifications to the phone with `esp_rmaker_raise_alert()`. The device is a motion sensor: the `Motion State` parameter follows the state of the input.
+
+To change the 5 seconds, edit `SENSOR_HOLD_TIME_MS` in `app_driver.c`.
+
+This code is part of the course "Academia ESP32 Profissional" by Fábio Souza
+The course is available on https://cursos.embarcados.com.br/cursos/academia-esp32-profissional/
+
+This example code Creative Commons Attribution 4.0 International License. When using the code, you must keep the above copyright notice, this list of conditions and the following disclaimer in the source code. (http://creativecommons.org/licenses/by/4.0/)
+
+    Author: Fábio Souza
+    This code is for teaching purposes only.
+    No warranty of any kind is provided.

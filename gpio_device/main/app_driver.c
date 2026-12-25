@@ -9,6 +9,7 @@
 
 #include <string.h>
 
+#include <driver/gpio.h>
 #include <iot_button.h>
 #include <esp_rmaker_core.h>
 #include <esp_rmaker_standard_params.h> 
@@ -16,7 +17,7 @@
 
 #include "app_priv.h"
 
-/* This is the button that is used for toggling the power */
+/* This is the button that is used for Wi-Fi and factory reset */
 #define BUTTON_GPIO          CONFIG_EXAMPLE_BOARD_BUTTON_GPIO
 #define BUTTON_ACTIVE_LEVEL  0
 
@@ -28,9 +29,9 @@
 
 
 
-void app_driver_init()
+void app_driver_init(void)
 {
-    button_handle_t btn_handle = iot_button_create(BUTTON_GPIO, BUTTON_ACTIVE_LEVEL);
+    button_handle_t btn_handle = app_reset_button_create(BUTTON_GPIO, BUTTON_ACTIVE_LEVEL);
     if (btn_handle) {
         
         /* Register Wi-Fi reset and factory reset functionality on same button */
