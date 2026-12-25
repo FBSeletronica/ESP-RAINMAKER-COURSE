@@ -42,19 +42,6 @@ static const char *TAG = "app_main"; // Define a logging tag to identify log mes
 
 esp_rmaker_device_t *sensor_device;
 
-/* Callback to handle commands received from the RainMaker cloud */
-static esp_err_t write_cb(const esp_rmaker_device_t *device, const esp_rmaker_param_t *param,
-            const esp_rmaker_param_val_t val, void *priv_data, esp_rmaker_write_ctx_t *ctx)
-{
-    if (ctx) {
-        ESP_LOGI(TAG, "Received write request via : %s", esp_rmaker_device_cb_src_to_str(ctx->src));
-    }
-    
-    //update your device here
-
-    return ESP_OK;
-}
-
 /* Event handler for catching RainMaker events */
 static void event_handler(void* arg, esp_event_base_t event_base,
                           int32_t event_id, void* event_data)
@@ -230,16 +217,13 @@ void app_main()
      
     sensor_device = esp_rmaker_device_create("Sensor", "esp.device.motion-sensor", NULL);
 
-    //Add the write callback for the device.
-	//esp_rmaker_device_add_cb(switch_device, write_cb, NULL);
-
     //parameters
-    esp_rmaker_device_add_param(sensor_device, esp_rmaker_name_param_create(ESP_RMAKER_DEF_OTA_STATUS_NAME, "Motion Sensor"));
+    esp_rmaker_device_add_param(sensor_device, esp_rmaker_name_param_create(ESP_RMAKER_DEF_NAME_PARAM, "Motion Sensor"));
 	esp_rmaker_param_t *motion_state_param = esp_rmaker_param_create("Motion State", "esp.param.motion-detection-state", esp_rmaker_bool(false), PROP_FLAG_READ);
 	esp_rmaker_device_add_param(sensor_device,motion_state_param );
 	esp_rmaker_device_assign_primary_param(sensor_device, motion_state_param);
 
-    /* Add this switch device to the node */
+    /* Add this sensor device to the node */
     esp_rmaker_node_add_device(node, sensor_device);
 
     /* Enable OTA */

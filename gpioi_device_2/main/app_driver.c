@@ -9,6 +9,7 @@
 
 #include <string.h>
 
+#include <driver/gpio.h>
 #include <iot_button.h>
 #include <esp_rmaker_core.h>
 #include <esp_rmaker_standard_params.h> 
@@ -16,11 +17,11 @@
 
 #include "app_priv.h"
 
-/* This is the button that is used for toggling the power */
+/* This is the button that is used for Wi-Fi and factory reset */
 #define BUTTON_GPIO          CONFIG_EXAMPLE_BOARD_BUTTON_GPIO
 #define BUTTON_ACTIVE_LEVEL  0
 
-/* This is the GPIOs on which the power will be set */
+/* These are the GPIOs on which the power will be set */
 #define OUTPUT_GPIO_RELAY1    CONFIG_EXAMPLE_OUTPUT_GPIO_RELAY1
 #define OUTPUT_GPIO_RELAY2    CONFIG_EXAMPLE_OUTPUT_GPIO_RELAY2
 
@@ -29,9 +30,9 @@
 
 
 
-void app_driver_init()
+void app_driver_init(void)
 {
-    button_handle_t btn_handle = iot_button_create(BUTTON_GPIO, BUTTON_ACTIVE_LEVEL);
+    button_handle_t btn_handle = app_reset_button_create(BUTTON_GPIO, BUTTON_ACTIVE_LEVEL);
     if (btn_handle) {
         
         /* Register Wi-Fi reset and factory reset functionality on same button */
@@ -56,11 +57,9 @@ esp_err_t app_driver_set_gpio(const char *name, bool state)
 {
     if (strcmp(name, "Relay1") == 0) {
         gpio_set_level(OUTPUT_GPIO_RELAY1, !state);
-    } 
-    if (strcmp(name, "Relay2") == 0) {
+    } else if (strcmp(name, "Relay2") == 0) {
         gpio_set_level(OUTPUT_GPIO_RELAY2, !state);
-    } 
-    else {
+    } else {
         return ESP_FAIL;
     }
     return ESP_OK;
